@@ -1,10 +1,8 @@
-#![feature(once_cell)]
-
 use ddsavelib::{
     err::{FromBinError, FromJsonError},
     File, Unhasher,
 };
-use std::{lazy::SyncLazy, sync::RwLock};
+use std::sync::{LazyLock, RwLock};
 use wasm_bindgen::prelude::*;
 
 #[wasm_bindgen]
@@ -24,8 +22,8 @@ impl Annotation {
     }
 }
 
-static UNHASH: SyncLazy<RwLock<Unhasher<String>>> =
-    SyncLazy::new(|| RwLock::new(Default::default()));
+static UNHASH: LazyLock<RwLock<Unhasher<String>>> =
+    LazyLock::new(|| RwLock::new(Default::default()));
 
 /// Initialize this library
 #[wasm_bindgen]

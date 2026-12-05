@@ -19,7 +19,7 @@ jobs:
     - name: Install Rust
       uses: actions-rs/toolchain@v1
       with:
-        toolchain: nightly-2021-04-25
+        toolchain: "1.100"
         override: true
         profile: minimal
     - name: Test
@@ -31,7 +31,7 @@ jobs:
     - name: Install Node
       uses: actions/setup-node@v1
       with:
-        node-version: '10.x'
+        node-version: '26.x'
     - name: Install wasm-pack
       run: |
         curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
@@ -68,7 +68,7 @@ jobs:
       run: |
         ./gradlew dist
     - name: Upload distribution zip
-      uses: actions/upload-artifact@v1
+      uses: actions/upload-artifact@v4
       with:
         name: DDSaveEditor
         path: build/dist/

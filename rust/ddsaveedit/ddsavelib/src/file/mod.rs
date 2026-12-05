@@ -161,7 +161,7 @@ impl Objects {
         ndc: u32,
     ) -> Option<ObjIdx> {
         // Overflow checks: We have a maximum of i32::MAX elements due to the binary format
-        if self.len() == u32::try_from(std::i32::MAX).unwrap() {
+        if self.len() == u32::try_from(i32::MAX).unwrap() {
             None
         } else {
             let idx = self.len();
@@ -244,7 +244,7 @@ impl Fields {
     }
 
     fn create_field(&mut self, name: &str) -> Option<FieldIdx> {
-        if self.len() == std::u32::MAX {
+        if self.len() == u32::MAX {
             None
         } else {
             let idx = self.len();
@@ -384,9 +384,9 @@ macro_rules! types {
 }
 
 fn hardcoded_type(parents: &'_ [impl AsRef<str>], name: impl AsRef<str>) -> Option<FieldType> {
-    use std::lazy::SyncLazy;
+    use std::sync::LazyLock;
     type PathTypeList<'a> = Vec<(&'a [&'a str], FieldType)>;
-    static TYPES_MAP: SyncLazy<HashMap<&str, PathTypeList>> = SyncLazy::new(|| {
+    static TYPES_MAP: LazyLock<HashMap<&str, PathTypeList>> = LazyLock::new(|| {
         let mut map = HashMap::new();
         let mut insert = |(tip, trace): (FieldType, &'static [&'static str])| {
             map.entry(*trace.last().unwrap())
@@ -434,6 +434,7 @@ fn hardcoded_type(parents: &'_ [impl AsRef<str>], name: impl AsRef<str>) -> Opti
             [IntVector, "backer_heroes", "*", "combat_skills"],
             [IntVector, "backer_heroes", "*", "camping_skills"],
             [IntVector, "backer_heroes", "*", "quirks"],
+            [IntVector, "added_buffs"],
 
             [StringVector, "goal_ids"],
             [StringVector, "roaming_dungeon_2_ids", "*", "s"],

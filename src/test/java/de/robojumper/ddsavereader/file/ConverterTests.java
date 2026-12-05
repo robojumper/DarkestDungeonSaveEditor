@@ -127,6 +127,7 @@ public class ConverterTests {
         testCorrectConversion("dead_hero_entries");
         testCorrectConversion("networkFiles");
 		testCorrectConversion("valid_additional_mash_entry_indexes");
+        testCorrectConversion("added_buffs");
     }
 
     private List<String> getResourceFiles(String path) throws IOException {
