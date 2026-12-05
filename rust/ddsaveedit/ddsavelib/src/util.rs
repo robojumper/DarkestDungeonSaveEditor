@@ -7,7 +7,7 @@ pub fn name_hash(s: &'_ str) -> i32 {
     })
 }
 
-pub fn escape(arg: &str) -> Cow<str> {
+pub fn escape(arg: &'_ str) -> Cow<'_, str> {
     if arg
         .chars()
         .any(|c| matches!(c, '\x08' | '\x0C' | '\n' | '\r' | '\t' | '\\' | '"'))
@@ -31,7 +31,7 @@ pub fn escape(arg: &str) -> Cow<str> {
     }
 }
 
-pub fn unescape(arg: &str) -> Option<Cow<str>> {
+pub fn unescape(arg: &'_ str) -> Option<Cow<'_, str>> {
     // Bare control characters are disallowed
     if arg
         .chars()

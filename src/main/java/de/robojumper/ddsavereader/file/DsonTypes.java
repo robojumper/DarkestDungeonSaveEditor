@@ -50,6 +50,7 @@ public class DsonTypes {
                         { "backer_heroes", "*", "combat_skills"},
                         { "backer_heroes", "*", "camping_skills"},
                         { "backer_heroes", "*", "quirks"},
+                        { "added_buffs" }, // roster.json (not sure about this one)
                 }),
         // aligned, 4-byte int [count], then [count] string length + null-terminated
         // string

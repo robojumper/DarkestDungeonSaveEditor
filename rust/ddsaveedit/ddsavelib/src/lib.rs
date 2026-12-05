@@ -50,9 +50,6 @@
 //! * `string_cache` (default: yes): Uses the `string_cache` crate to intern strings, yielding a
 //! performance boost for decoding binary files.
 
-#![feature(try_reserve)]
-#![feature(once_cell)]
-
 pub mod err;
 mod file;
 mod util;
